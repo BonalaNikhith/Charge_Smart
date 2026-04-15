@@ -1,0 +1,76 @@
+.dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 5%;
+    min-height: 100vh;
+    gap: 20px;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+.dashboard-wrapper--day {
+    background:
+        radial-gradient(circle at top left, rgba(255, 209, 102, 0.42), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(18, 165, 148, 0.36), transparent 30%),
+        #f4fbf8;
+}
+
+.dashboard-wrapper--night {
+    background:
+        radial-gradient(circle at top left, rgba(239, 71, 111, 0.22), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(17, 138, 178, 0.2), transparent 30%),
+        #061a24;
+}
+
+.dashboard_map-box {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 80vh;
+    width: 100%;
+    margin: 20px;
+    gap: 20px;
+    border-radius: 10px;
+    perspective: 1000px;
+}
+
+@media only screen and (max-width: 960px) {
+    .dashboard_map-box {
+        margin: 10px;
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+
+.dashboard_search {
+    width: 320px;
+    flex: 0 0 320px;
+    height: 100%;
+}
+
+.dashboard_map {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+}
+
+.dashboard-wrapper--night .results-panel {
+    background: linear-gradient(180deg, rgba(8, 39, 52, 0.96), rgba(6, 26, 36, 0.96));
+}
+
+.dashboard-wrapper--night .results-panel__header h3,
+.dashboard-wrapper--night .results-card__top h4 {
+    color: #f4fbf8;
+}
+
+.dashboard-wrapper--night .results-panel__summary,
+.dashboard-wrapper--night .results-card__top p,
+.dashboard-wrapper--night .results-card__meta,
+.dashboard-wrapper--night .results-card__connectors {
+    color: #b9d6d0;
+}
+
+.dashboard-wrapper--night .results-card {
+    background: #082734;
+    border-color: rgba(230, 255, 248, 0.08);
+}

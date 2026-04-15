@@ -1,0 +1,53 @@
+.plugtype__outer-div {
+    width: 100%;
+    display: grid;
+    grid-template-areas: "auto auto auto";
+    grid-auto-rows: 100%;
+    gap: 10px;
+    margin-top: 20%;
+}
+
+@media screen and (max-width: 1044px) {
+    .plugtype__outer-div {
+        width: 100%;
+        display: grid;
+        grid-template-areas: "a a";
+        grid-auto-rows: 100%;
+        gap: 5px;
+        margin-top: 20%;
+    }
+}
+
+.plugButton {
+    width: 90%;
+    margin: 2px;
+    background-color: rgba(230, 255, 248, 0.82);
+    border-radius: 10px;
+    border: 1px solid rgba(230, 255, 248, 0.3);
+    transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+@media screen and (max-width: 1044px) {
+    .plugButton {
+        font-size: 8px;
+        width: 90%;
+        margin: 1px;
+        background-color: rgba(230, 255, 248, 0.82);
+    }
+}
+
+.plugButton:hover {
+    margin: 2px;
+    background-color: rgba(255, 209, 102, 0.62);
+    border: 2px solid #ef476f;
+    transform: translateY(-2px);
+}
+
+.img__btn {
+    width: 70%;
+    transition: transform .2s ease;
+}
+
+.img__btn:hover {
+    transform: scale(1.1);
+}

@@ -1,0 +1,80 @@
+.map-shell {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 500px;
+}
+
+.map-container {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.map-error {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #8b1e1e;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Optional: marker styling (if you later use custom markers) */
+.marker {
+    width: 25px;
+    height: 25px;
+    background-color: #12a594;
+    border-radius: 50%;
+    border: 2px solid #e6fff8;
+}
+
+/* Popup styling */
+.maplibregl-popup-content {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.maplibregl-popup-content h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.maplibregl-popup-content p {
+    margin: 2px 0;
+    font-size: 13px;
+}
+
+/* Remove old icon styles (not needed anymore but safe to keep) */
+.battery-icon {
+    color: #12a594;
+}
+
+.battery-icon-empty {
+    color: #ef476f;
+}
+
+.clock-icon {
+    color: #12a594;
+}
+
+.clock-icon-none {
+    color: #ef476f;
+}
+
+.payment-icon {
+    color: #12a594;
+}
+
+.payment-icon-none {
+    color: #ef476f;
+}

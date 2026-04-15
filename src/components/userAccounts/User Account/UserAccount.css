@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway&display=swap');
+
+
+h3 {
+    font-family: 'raleway';
+    font-size: 3vw;
+    color: #ffd166;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.user-account__outer {
+    background-color: none;
+    width: auto;
+    height: auto;
+}
+
+.user-account__image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-image: linear-gradient(rgba(6, 61, 82, 0.12), rgba(6, 26, 36, 0.92)),
+                  url("../../../images/xavier-l-_3xRXB_CF5w-unsplash\(2\).jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    height: auto;
+    width: 100%;
+}
+
+
+.form {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    padding: 8px;
+    margin: 20px;
+    background-color: rgba(244, 251, 248, 0.74);
+    border-radius: 15px;
+}
+
+.form-group {
+    font-family: 'raleway';
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+@media screen and (max-width: 1185px) {
+    .form-group {
+        font-size: 10px;
+        flex-direction: column;
+    }
+}
+
+
+.user-account__form-box{
+    background-color: rgba(7, 59, 76, 0.78);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40%;
+    border-radius: 10px;
+    border: solid 4px #e6fff8;
+    margin: 20px;
+}
+.user-account__btn__outer-box {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin: 20px;
+
+}
+
+@media screen and (max-width: 636px) {
+    .user-account__btn__outer-box {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        margin: 20px;
+    
+    }
+}
+.user-account__btn {
+    width: 20%;
+    all: unset;
+    cursor: pointer;
+    color: white;
+    font-family: 'raleway';
+    padding: 8px;
+    font-size: 15px;
+    border: none;
+    display: block;
+    margin-right: 10px;
+    background-color: #ef476f;
+    border-radius: 10px;
+    
+}
+
+
+@media screen and (max-width: 832px) {
+   .user-account__btn {
+    font-size: 10px;
+    margin: 5px;
+    max-width: 60%;
+   }
+  }
+
+.user-account__btn:hover {
+    transform: scale(1.1);
+}
+
+.form-control {
+    width: 40%;
+    all: unset;
+    margin: 20px;
+    padding: 5px;
+    background-color: rgba(230, 255, 248, 0.72);
+    border-radius: 10px;
+    font-family: 'raleway';
+    caret-color: transparent;
+    text-align: center;
+
+}
+
+@media screen and (max-width: 636px) {
+    .form-control {
+        width: 70%;
+        margin-top: 6px;
+        padding: 2px;    
+    }
+}
+
+.form-control:hover {
+    cursor: pointer;
+    background-color: rgba(217, 240, 234, 0.95);
+    transition: 200ms;
+}
+
+.form-control:focus {
+    outline: 2px solid #ffd166;
+}
+
+.user-account__back-btn__outer-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 40%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}

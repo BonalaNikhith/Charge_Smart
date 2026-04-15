@@ -1,0 +1,94 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Search renders correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="search"
+  >
+    <div
+      class="search-form__inner-div"
+    >
+      <div
+        class="search__title"
+      >
+        Search
+      </div>
+      <p
+        class="search__subtitle"
+      >
+        Track nearby charging stations with a faster search flow.
+      </p>
+      <form
+        class="search-form"
+      >
+        <div>
+          <div
+            class="search__preset-row"
+          >
+            <button
+              class="search-chip"
+              type="button"
+            >
+              5 km
+            </button>
+            <button
+              class="search-chip"
+              type="button"
+            >
+              10 km
+            </button>
+            <button
+              class="search-chip"
+              type="button"
+            >
+              25 km
+            </button>
+            <button
+              class="search-chip"
+              type="button"
+            >
+              50 km
+            </button>
+          </div>
+          <input
+            class="search-input"
+            placeholder="Distance in km"
+            type="text"
+            value=""
+          />
+          <input
+            class="search-input"
+            placeholder="City in India"
+            type="text"
+            value=""
+          />
+          <div
+            class="search__hint-row"
+          >
+            <span
+              class="search__hint"
+            >
+              Map centered near Bengaluru
+            </span>
+            <button
+              class="search-link"
+              type="button"
+            >
+              Use current area
+            </button>
+          </div>
+          <div
+            class="plugtype__outer-div"
+          />
+        </div>
+        <button
+          class="search-btn"
+          type="submit"
+        >
+          Find!
+        </button>
+      </form>
+    </div>
+  </div>
+</DocumentFragment>
+`;

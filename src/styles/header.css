@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway&display=swap');
+
+.header__outer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    min-height: 82px;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #063d52 0%, #0b6b6f 55%, #12a594 100%);
+    border-radius: 10px;
+    border: 5px solid #e6fff8;
+    box-shadow: 0 18px 40px rgba(7, 55, 73, 0.24);
+    animation: slideDown .7s ease;
+}
+
+@media only screen and (max-width: 620px) {
+    .header__outer {
+        min-height: 66px;
+    }
+}
+
+.header__link {
+    all: unset;
+    cursor: pointer;
+    color: #ffd166;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+}
+
+.header__account {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.header__account h2 {
+    font-family: Raleway;
+    margin: 0;
+    margin-left: 30px;
+    color: #ffd166;
+    font-size: 30px;
+    padding: 18px 20px 6px;
+}
+
+@media only screen and (max-width: 620px) {
+    .header__account h2 {
+        font-size: 20px;
+        margin-left: 5px;
+        padding-left: 12px;
+    }
+}
+
+.header__meta {
+    display: flex;
+    gap: 10px;
+    padding: 0 0 12px 28px;
+    flex-wrap: wrap;
+}
+
+.header__pill {
+    background: rgba(230, 255, 248, 0.16);
+    color: #f4fbf8;
+    border: 1px solid rgba(230, 255, 248, 0.24);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    letter-spacing: .03em;
+    animation: pulseIn .8s ease;
+}
+
+.header__logout {
+    margin-right: 35px;
+}
+
+@media only screen and (max-width: 620px) {
+    .header__logout {
+        margin-right: 17px;
+    }
+
+    .header__meta {
+        padding: 0 0 10px 10px;
+        gap: 6px;
+    }
+
+    .header__pill {
+        font-size: 10px;
+    }
+}
+
+.header__btn {
+    all: unset;
+    cursor: pointer;
+    background-color: #ffd166;
+    border-radius: 8px;
+    color: #073b4c;
+    text-align: center;
+    padding: 6px 10px 6px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    margin-right: 20px;
+    box-shadow: 0 8px 18px rgba(7, 59, 76, 0.24);
+    transition: transform .2s ease, background-color .2s ease;
+}
+
+.header__btn:hover {
+    transform: translateY(-2px);
+    background-color: #ffe6a3;
+}
+
+.header__btn--ghost {
+    background-color: rgba(230, 255, 248, 0.12);
+    border: 1px solid rgba(230, 255, 248, 0.24);
+    color: #f4fbf8;
+}
+
+@media only screen and (max-width: 620px) {
+    .header__btn {
+        font-size: 11px;
+        margin-right: 8px;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseIn {
+    from {
+        opacity: 0;
+        transform: scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
