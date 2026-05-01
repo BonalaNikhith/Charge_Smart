@@ -10,6 +10,13 @@ const Search = ({
   setReturnedPlugType,
   onSearchComplete,
   currentCity,
+  searchHistory,
+  vehicleProfiles,
+  activeVehicleProfileId,
+  setActiveVehicleProfileId,
+  showCompatibleOnly,
+  setShowCompatibleOnly,
+  activeVehicleProfile,
 }) => {
   const [distanceValue, setDistanceValue] = useState('');
   const [postTown, setPostTown] = useState('');
@@ -38,7 +45,11 @@ const Search = ({
       Connector:
         item?.Connections?.map((conn) => ({
           ConnectorType: conn?.ConnectionType?.Title || 'Unknown',
+          PowerKW: conn?.PowerKW || null,
         })) || [],
+      DistanceKm: item?.AddressInfo?.Distance || null,
+      NumberOfPoints: item?.NumberOfPoints || 0,
+      OperatorName: item?.OperatorInfo?.Title || 'Independent operator',
     }));
   };
 
@@ -130,13 +141,48 @@ const Search = ({
   return (
     <div className="search">
       <div className="search-form__inner-div">
-        <div className="search__title">Search</div>
+        <div className="search__title">Charge Scan</div>
         <p className="search__subtitle">
-          Track nearby charging stations with a faster search flow.
+          Search Indian cities, compare connector availability, and keep your latest
+          route lookups ready for one-tap reuse.
         </p>
 
         <form className="search-form" onSubmit={handleSubmit}>
           <div>
+            <div className="search__profile-box">
+              <div>
+                <p className="search__history-title">Active EV profile</p>
+                <select
+                  className="search-select"
+                  value={activeVehicleProfileId}
+                  onChange={(event) => setActiveVehicleProfileId(event.target.value)}
+                >
+                  {vehicleProfiles.map((profile) => (
+                    <option key={profile.id} value={profile.id}>
+                      {profile.nickname} - {profile.make} {profile.model}
+                    </option>
+                  ))}
+                </select>
+                {activeVehicleProfile ? (
+                  <p className="search__profile-copy">
+                    Connectors: {activeVehicleProfile.connectorTypes.join(', ')}. Range:{' '}
+                    {activeVehicleProfile.rangeKm || 'n/a'} km.
+                  </p>
+                ) : null}
+              </div>
+              <button
+                className={
+                  showCompatibleOnly
+                    ? 'search-filter-toggle search-filter-toggle--active'
+                    : 'search-filter-toggle'
+                }
+                type="button"
+                onClick={() => setShowCompatibleOnly((current) => !current)}
+              >
+                {showCompatibleOnly ? 'Compatible only' : 'Show all stations'}
+              </button>
+            </div>
+
             <div className="search__preset-row">
               {DISTANCE_PRESETS.map((preset) => (
                 <button
@@ -186,10 +232,31 @@ const Search = ({
             </div>
 
             <PlugType setReturnedPlugType={setReturnedPlugType} />
+
+            {searchHistory?.length ? (
+              <div className="search__history">
+                <p className="search__history-title">Recent searches</p>
+                <div className="search__history-list">
+                  {searchHistory.map((entry) => (
+                    <button
+                      key={`${entry.city}-${entry.distance}`}
+                      className="search-history-chip"
+                      type="button"
+                      onClick={() => {
+                        setPostTown(entry.city);
+                        setDistanceValue(entry.distance);
+                      }}
+                    >
+                      {entry.city} • {entry.distance} km
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
 
           <button className="search-btn" type="submit" disabled={isLoading}>
-            {isLoading ? 'Searching...' : 'Find!'}
+            {isLoading ? 'Searching...' : 'Find chargers'}
           </button>
         </form>
       </div>
@@ -200,13 +267,36 @@ const Search = ({
 export default Search;
 
 Search.propTypes = {
+  activeVehicleProfile: PropTypes.shape({
+    connectorTypes: PropTypes.arrayOf(PropTypes.string),
+    make: PropTypes.string,
+    model: PropTypes.string,
+    nickname: PropTypes.string,
+    rangeKm: PropTypes.string,
+  }),
+  activeVehicleProfileId: PropTypes.string,
   currentCity: PropTypes.string,
   onSearchComplete: PropTypes.func,
+  searchHistory: PropTypes.arrayOf(
+    PropTypes.shape({
+      city: PropTypes.string,
+      distance: PropTypes.string,
+    })
+  ),
+  setActiveVehicleProfileId: PropTypes.func.isRequired,
+  setShowCompatibleOnly: PropTypes.func.isRequired,
   setchargeSites: PropTypes.func.isRequired,
   setReturnedPlugType: PropTypes.func.isRequired,
+  showCompatibleOnly: PropTypes.bool,
+  vehicleProfiles: PropTypes.arrayOf(PropTypes.object),
 };
 
 Search.defaultProps = {
+  activeVehicleProfile: null,
+  activeVehicleProfileId: '',
   currentCity: '',
   onSearchComplete: () => {},
+  searchHistory: [],
+  showCompatibleOnly: true,
+  vehicleProfiles: [],
 };

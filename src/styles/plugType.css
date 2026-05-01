@@ -1,53 +1,44 @@
 .plugtype__outer-div {
     width: 100%;
     display: grid;
-    grid-template-areas: "auto auto auto";
-    grid-auto-rows: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
-    margin-top: 20%;
+    margin-top: 18px;
 }
 
 @media screen and (max-width: 1044px) {
     .plugtype__outer-div {
-        width: 100%;
-        display: grid;
-        grid-template-areas: "a a";
-        grid-auto-rows: 100%;
-        gap: 5px;
-        margin-top: 20%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 .plugButton {
-    width: 90%;
-    margin: 2px;
-    background-color: rgba(230, 255, 248, 0.82);
-    border-radius: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 8px;
+    background-color: rgba(230, 255, 248, 0.9);
+    border-radius: 16px;
     border: 1px solid rgba(230, 255, 248, 0.3);
     transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
-}
-
-@media screen and (max-width: 1044px) {
-    .plugButton {
-        font-size: 8px;
-        width: 90%;
-        margin: 1px;
-        background-color: rgba(230, 255, 248, 0.82);
-    }
+    color: #073b4c;
+    font-size: 11px;
+    font-weight: 600;
 }
 
 .plugButton:hover {
-    margin: 2px;
-    background-color: rgba(255, 209, 102, 0.62);
-    border: 2px solid #ef476f;
+    background-color: rgba(255, 209, 102, 0.8);
+    border: 1px solid #ef476f;
     transform: translateY(-2px);
 }
 
 .img__btn {
-    width: 70%;
+    width: 54px;
+    max-width: 70%;
+    display: block;
+    margin: 0 auto 6px;
     transition: transform .2s ease;
 }
 
 .img__btn:hover {
-    transform: scale(1.1);
+    transform: scale(1.06);
 }

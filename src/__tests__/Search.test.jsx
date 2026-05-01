@@ -1,4 +1,3 @@
-/* eslint-disable testing-library/prefer-screen-queries */
 import React from 'react';
 import { render } from '@testing-library/react';
 import Search from '../components/Search';
@@ -10,6 +9,9 @@ const renderSearch = () =>
       setReturnedPlugType={() => {}}
       onSearchComplete={() => {}}
       currentCity="Bengaluru"
+      setActiveVehicleProfileId={() => {}}
+      setShowCompatibleOnly={() => {}}
+      vehicleProfiles={[]}
     />
   );
 

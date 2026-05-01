@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import '../styles/resultsPanel.css';
+import { stationSupportsProfile } from './evProfiles';
 
 function ResultsPanel({
   chargeSites,
@@ -12,6 +13,9 @@ function ResultsPanel({
   toggleFavorite,
   showFavoritesOnly,
   setShowFavoritesOnly,
+  selectedStationId,
+  setSelectedStationId,
+  activeVehicleProfile,
 }) {
   return (
     <aside className="results-panel">
@@ -38,6 +42,7 @@ function ResultsPanel({
           <option value="status">Live First</option>
           <option value="free">Free First</option>
           <option value="name">Name</option>
+          <option value="distance">Nearest</option>
         </select>
         <button
           className={
@@ -67,12 +72,20 @@ function ResultsPanel({
                 .join(', ') || 'Unknown connector';
             const favoriteId = String(charger?.ChargeDeviceId || '');
             const isFavorite = favorites.includes(favoriteId);
+            const isSelected = selectedStationId === favoriteId;
+            const isCompatible = stationSupportsProfile(charger, activeVehicleProfile);
+            const directionLink = `https://www.google.com/maps/search/?api=1&query=${charger?.ChargeDeviceLocation?.Latitude},${charger?.ChargeDeviceLocation?.Longitude}`;
+            const peakPower =
+              charger?.Connector?.map((item) => Number(item?.PowerKW) || 0).sort(
+                (left, right) => right - left
+              )[0] || 0;
 
             return (
               <article
-                className="results-card"
+                className={isSelected ? 'results-card results-card--selected' : 'results-card'}
                 key={charger?.ChargeDeviceId || `${address.PostCode}-${index}`}
                 style={{ animationDelay: `${index * 60}ms` }}
+                onClick={() => setSelectedStationId(favoriteId)}
               >
                 <div className="results-card__top">
                   <div>
@@ -95,7 +108,10 @@ function ResultsPanel({
                           ? 'results-favorite results-favorite--active'
                           : 'results-favorite'
                       }
-                      onClick={() => toggleFavorite(favoriteId)}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleFavorite(favoriteId);
+                      }}
                       title={isFavorite ? 'Remove favorite' : 'Save favorite'}
                     >
                       {isFavorite ? '★' : '☆'}
@@ -103,12 +119,50 @@ function ResultsPanel({
                   </div>
                 </div>
                 <p className="results-card__meta">
-                  {address.PostCode || 'No postcode'}
+                  {[address.PostCode || 'No postcode', charger?.OperatorName]
+                    .filter(Boolean)
+                    .join(' • ')}
                 </p>
                 <p className="results-card__connectors">{connectors}</p>
                 <div className="results-card__flags">
                   <span>{charger?.PaymentRequiredFlag ? 'Paid' : 'Free'}</span>
                   <span>{charger?.Accessible24Hours ? '24/7' : 'Limited'}</span>
+                  <span>
+                    {charger?.DistanceKm
+                      ? `${Number(charger.DistanceKm).toFixed(1)} km`
+                      : 'Distance n/a'}
+                  </span>
+                  <span>{peakPower ? `${peakPower} kW max` : 'Power n/a'}</span>
+                  <span>{charger?.NumberOfPoints || 0} points</span>
+                  <span
+                    className={
+                      isCompatible
+                        ? 'results-compatibility results-compatibility--ok'
+                        : 'results-compatibility'
+                    }
+                  >
+                    {isCompatible ? 'Profile match' : 'Plug mismatch'}
+                  </span>
+                </div>
+                <div className="results-card__links">
+                  <a
+                    className="results-card__link"
+                    href={directionLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    Directions
+                  </a>
+                  <button
+                    className="results-card__link results-card__link--button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setSelectedStationId(favoriteId);
+                    }}
+                  >
+                    Focus on map
+                  </button>
                 </div>
               </article>
             );
@@ -121,12 +175,17 @@ function ResultsPanel({
 
 ResultsPanel.propTypes = {
   activePlugType: PropTypes.string,
+  activeVehicleProfile: PropTypes.shape({
+    connectorTypes: PropTypes.arrayOf(PropTypes.string),
+  }),
   chargeSites: PropTypes.arrayOf(PropTypes.object),
   favorites: PropTypes.arrayOf(PropTypes.string),
   lastSearch: PropTypes.shape({
     city: PropTypes.string,
     distance: PropTypes.string,
   }),
+  selectedStationId: PropTypes.string,
+  setSelectedStationId: PropTypes.func,
   setShowFavoritesOnly: PropTypes.func,
   setSortMode: PropTypes.func,
   showFavoritesOnly: PropTypes.bool,
@@ -136,9 +195,12 @@ ResultsPanel.propTypes = {
 
 ResultsPanel.defaultProps = {
   activePlugType: '',
+  activeVehicleProfile: null,
   chargeSites: [],
   favorites: [],
   lastSearch: null,
+  selectedStationId: '',
+  setSelectedStationId: () => {},
   setShowFavoritesOnly: () => {},
   setSortMode: () => {},
   showFavoritesOnly: false,

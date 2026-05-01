@@ -43,33 +43,51 @@ function LandingPage() {
     <div className="login__outer">
       <div className="login__background-image">
         <div className="login-box">
-          <form className="login__form" onSubmit={submitHandler}>
-            <div className="login__button-div">
-              <h1>ChargeSmart</h1>
+          <div className="login__hero">
+            <p className="login__eyebrow">Smarter charging routes</p>
+            <h1>ChargeSmart</h1>
+            <p className="login__intro">
+              Plan cleaner road trips with live charger discovery, richer station
+              details, and a dashboard built to help you decide faster.
+            </p>
+            <div className="login__feature-row">
+              <span className="login__feature-chip">Map-first search</span>
+              <span className="login__feature-chip">Favorite stations</span>
+              <span className="login__feature-chip">Connector filters</span>
             </div>
-            <div className="login__input-box">
-              <label className="login__input-field">
-                <input
-                  type="text"
-                  className="login__input-user"
-                  placeholder="Email"
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </label>
-              <label className="login__input-field">
-                <input
-                  type="password"
-                  className="login__input-user"
-                  placeholder="Password"
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </label>
+          </div>
+          <form className="login__form" onSubmit={submitHandler}>
+            <div className="login__form-shell">
+              <h2 className="login__form-title">Welcome back</h2>
+              <p className="login__form-copy">
+                Sign in to continue exploring nearby charging stations.
+              </p>
+              <div className="login__input-box">
+                <label className="login__input-field">
+                  <span>Email</span>
+                  <input
+                    type="text"
+                    className="login__input-user"
+                    placeholder="name@example.com"
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </label>
+                <label className="login__input-field">
+                  <span>Password</span>
+                  <input
+                    type="password"
+                    className="login__input-user"
+                    placeholder="Enter your password"
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </label>
+              </div>
               <div className="login__button-box">
                 <button type="submit" className="login__button">
                   Login
                 </button>
-                <Link to="/signUp" className="login__button">
-                  Sign Up
+                <Link to="/signUp" className="login__button login__button--secondary">
+                  Create account
                 </Link>
               </div>
             </div>

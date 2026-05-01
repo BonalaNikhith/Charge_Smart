@@ -23,7 +23,7 @@ const mapStyle = {
   ],
 };
 
-function Map({ className = '', userCoords, chargeSites }) {
+function Map({ className = '', userCoords, chargeSites, selectedStation }) {
   const mapContainer = useRef(null);
   const map = useRef(null);
   const markersRef = useRef([]);
@@ -92,11 +92,9 @@ function Map({ className = '', userCoords, chargeSites }) {
         return;
       }
 
-      const street =
-        charger?.ChargeDeviceLocation?.Address?.Street || 'EV Station';
+      const street = charger?.ChargeDeviceLocation?.Address?.Street || 'EV Station';
       const postCode = charger?.ChargeDeviceLocation?.Address?.PostCode || '';
-      const building =
-        charger?.ChargeDeviceLocation?.Address?.BuildingName || '';
+      const building = charger?.ChargeDeviceLocation?.Address?.BuildingName || '';
       const paid = charger?.PaymentRequiredFlag ? 'Yes' : 'No';
       const hours24 = charger?.Accessible24Hours ? 'Yes' : 'No';
       const status = charger?.ChargeDeviceStatus ? 'Available' : 'Unavailable';
@@ -112,7 +110,12 @@ function Map({ className = '', userCoords, chargeSites }) {
         </div>
       `);
 
-      const marker = new maplibregl.Marker()
+      const markerElement = document.createElement('div');
+      markerElement.className = charger?.ChargeDeviceStatus
+        ? 'map-marker map-marker--live'
+        : 'map-marker map-marker--offline';
+
+      const marker = new maplibregl.Marker({ element: markerElement })
         .setLngLat([lng, lat])
         .setPopup(popup)
         .addTo(map.current);
@@ -131,9 +134,37 @@ function Map({ className = '', userCoords, chargeSites }) {
     }
   }, [chargeSites]);
 
+  useEffect(() => {
+    if (!map.current || !selectedStation) {
+      return;
+    }
+
+    const lat = Number(selectedStation?.ChargeDeviceLocation?.Latitude);
+    const lng = Number(selectedStation?.ChargeDeviceLocation?.Longitude);
+
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      map.current.flyTo({
+        center: [lng, lat],
+        zoom: 14,
+        essential: true,
+      });
+    }
+  }, [selectedStation]);
+
   return (
     <div className={`map-shell ${className}`.trim()}>
       {mapError ? <div className="map-error">{mapError}</div> : null}
+      {selectedStation ? (
+        <div className="map-focus-card">
+          <p className="map-focus-card__eyebrow">Focused stop</p>
+          <h4>
+            {selectedStation?.ChargeDeviceLocation?.Address?.BuildingName || 'EV Station'}
+          </h4>
+          <p>
+            {selectedStation?.ChargeDeviceLocation?.Address?.Street || 'Address unavailable'}
+          </p>
+        </div>
+      ) : null}
       <div ref={mapContainer} className="map-container" />
     </div>
   );
@@ -146,12 +177,23 @@ Map.propTypes = {
     lng: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   }),
   chargeSites: PropTypes.arrayOf(PropTypes.object),
+  selectedStation: PropTypes.shape({
+    ChargeDeviceLocation: PropTypes.shape({
+      Address: PropTypes.shape({
+        BuildingName: PropTypes.string,
+        Street: PropTypes.string,
+      }),
+      Latitude: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+      Longitude: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    }),
+  }),
 };
 
 Map.defaultProps = {
   className: '',
   userCoords: {},
   chargeSites: [],
+  selectedStation: null,
 };
 
 export default Map;

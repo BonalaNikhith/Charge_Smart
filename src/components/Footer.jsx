@@ -9,13 +9,13 @@ function Footer({ setOpenSearchBar, showList, setShowList, clearPlugFilter }) {
   return (
     <div className="footer__outer">
       <button className="footer__button" onClick={togglehandler}>
-        Search Form
+        Toggle Search
       </button>
       <button className="footer__button" onClick={() => setShowList((value) => !value)}>
         {showList ? 'Hide List' : 'Show List'}
       </button>
       <button className="footer__button" onClick={clearPlugFilter}>
-        Reset Filter
+        Reset Filters
       </button>
     </div>
   );

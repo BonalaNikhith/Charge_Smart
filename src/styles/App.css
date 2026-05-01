@@ -1,5 +1,8 @@
 .wrapper {
-  height: 100%;
-  background: linear-gradient(180deg, #f4fbf8 0%, #d9f0ea 52%, #0b4f6c 100%);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 179, 71, 0.16), transparent 25%),
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.18), transparent 28%),
+    linear-gradient(180deg, #f6fbf7 0%, #dff1ea 45%, #c2e2d7 100%);
   padding: 20px;
 }
